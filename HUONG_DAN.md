@@ -42,6 +42,14 @@ Khi dòng đầu hiện **BTD 700 ready** là dùng được. Ô nền tím đ�
 
 Dòng **Bluetooth** cho biết trạng thái, ví dụ *Connected* hoặc *Streaming audio*. Đổi chế độ có thể làm tiếng ngắt một chút.
 
+### Connect, Disconnect, Refresh
+
+- **Connect:** bảo dongle kết nối lại với loa/tai nghe đã ghép đôi. Dùng khi loa đã bật mà dòng Bluetooth vẫn là *Disconnected*.
+- **Disconnect:** ngắt kết nối Bluetooth giữa dongle và loa, ví dụ khi muốn nhường loa cho thiết bị khác. Dongle vẫn cắm trong điện thoại, không cần rút.
+- **Refresh:** hỏi lại dongle trạng thái, chế độ và codec hiện tại. App không tự cập nhật liên tục, nên sau khi bật/tắt loa hãy bấm nút này để thấy thông tin mới.
+
+Connect và Disconnect chưa được thử trên máy thật; mô tả trên dựa theo tài liệu giao thức của cộng đồng. Một số tài liệu ghi Connect còn có thể đưa dongle vào chế độ ghép đôi.
+
 ## 5. Codec và hạn chế
 
 Đã thử với dongle BTD 700 và loa Bose SoundLink Max:
