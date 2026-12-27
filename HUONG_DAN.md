@@ -38,15 +38,13 @@ Khi dòng đầu hiện **BTD 700 ready** là dùng được. Ô nền tím đ�
 | **Broadcast** | Phát LE Audio broadcast, thiết bị nghe phải hỗ trợ |
 | **aptX / Adaptive / Lossless / LC3** | Chọn codec (xem mục 5) |
 | **Connect / Disconnect** | Kết nối hoặc ngắt thiết bị Bluetooth |
-| **Refresh** | Đọc lại trạng thái từ dongle |
 
-Dòng **Bluetooth** cho biết trạng thái, ví dụ *Connected* hoặc *Streaming audio*. Đổi chế độ có thể làm tiếng ngắt một chút.
+App tự cập nhật trạng thái mỗi 3 giây khi đang mở. Dòng **Bluetooth** cho biết trạng thái, ví dụ *Connected* hoặc *Streaming audio*. Đổi chế độ có thể làm tiếng ngắt một chút.
 
-### Connect, Disconnect, Refresh
+### Connect, Disconnect
 
 - **Connect:** bảo dongle kết nối lại với loa/tai nghe đã ghép đôi. Dùng khi loa đã bật mà dòng Bluetooth vẫn là *Disconnected*.
 - **Disconnect:** ngắt kết nối Bluetooth giữa dongle và loa, ví dụ khi muốn nhường loa cho thiết bị khác. Dongle vẫn cắm trong điện thoại, không cần rút.
-- **Refresh:** hỏi lại dongle trạng thái, chế độ và codec hiện tại. App không tự cập nhật liên tục, nên sau khi bật/tắt loa hãy bấm nút này để thấy thông tin mới.
 
 Connect và Disconnect chưa được thử trên máy thật; mô tả trên dựa theo tài liệu giao thức của cộng đồng. Một số tài liệu ghi Connect còn có thể đưa dongle vào chế độ ghép đôi.
 
@@ -70,8 +68,8 @@ Connect và Disconnect chưa được thử trên máy thật; mô tả trên d�
 |---|---|
 | Plug in the BTD 700 | Cắm lại dongle |
 | USB permission needed | Bấm **Allow USB** (mục 3) |
-| Could not open the dongle / Dongle not responding | Rút dongle, cắm lại, bấm **Refresh** |
-| Command failed | Bấm **Refresh** rồi thử lại |
+| Could not open the dongle / Dongle not responding | Rút dongle, cắm lại rồi đợi vài giây |
+| Command failed | Đợi vài giây rồi thử lại |
 
 ## Ghi chú
 

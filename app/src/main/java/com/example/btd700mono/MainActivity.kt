@@ -52,6 +52,9 @@ class MainActivity : ComponentActivity() {
     private val usb = Dispatchers.IO.limitedParallelism(1)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var transport = TRANSPORT_CLASSIC
+    private var pollJob: Job? = null
+    private var updateJob: Job? = null
+    private var sending = false
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context?, intent: Intent?) {
@@ -84,9 +87,20 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        connect(askPermission = false)
+    // Keep the screen in step with the dongle, only while the app is visible.
+    override fun onStart() {
+        super.onStart()
+        pollJob = scope.launch {
+            while (isActive) {
+                if (!sending && updateJob?.isActive != true) connect(askPermission = false)
+                delay(3000)
+            }
+        }
+    }
+
+    override fun onStop() {
+        pollJob?.cancel()
+        super.onStop()
     }
 
     override fun onDestroy() {
@@ -114,7 +128,7 @@ class MainActivity : ComponentActivity() {
             }
             return
         }
-        scope.launch {
+        updateJob = scope.launch {
             val opened = withContext(usb) { client.isOpen || client.open(device) }
             if (opened) refresh() else ui = UiState(message = "Could not open the dongle")
         }
@@ -134,14 +148,16 @@ class MainActivity : ComponentActivity() {
                 codecMask = codec?.getOrNull(0)?.toInt()?.and(0xFF) ?: 0,
             )
         }
-        ui = next
+        if (!sending) ui = next
     }
 
     private fun send(cmd: Int, vararg args: Int) {
         scope.launch {
+            sending = true
             ui = ui.copy(ready = false, message = "Sending…")
             val ok = withContext(usb) { client.command(cmd, *args) != null }
             delay(1000) // the headset needs a moment to renegotiate
+            sending = false
             refresh()
             if (!ok) ui = ui.copy(message = "Command failed")
         }
@@ -196,7 +212,6 @@ class MainActivity : ComponentActivity() {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(enabled = ui.ready, onClick = { send(SET_BT_CONNECT, 1) }) { Text("Connect") }
                 OutlinedButton(enabled = ui.ready, onClick = { send(SET_BT_CONNECT, 0) }) { Text("Disconnect") }
-                TextButton(onClick = { connect(askPermission = true) }) { Text("Refresh") }
             }
         }
     }
