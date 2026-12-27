@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.svg">
 <title>BTD700: hướng dẫn sử dụng</title>
 <style>
-:root{color-scheme:light dark;--line:#8884;--accent:#6750a4}
+:root{color-scheme:light dark;--line:#8884;--accent:#0a6fa8}
 body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px 16px}
 h2{margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:4px}
 img{max-width:min(100%,374px);border-radius:16px;display:block}
@@ -16,21 +17,20 @@ a.dl{display:inline-block;background:var(--accent);color:#fff;padding:10px 20px;
 </head>
 <body>
 <h1>BTD700: hướng dẫn sử dụng</h1>
-<p>App Android không chính thức để điều khiển dongle Sennheiser BTD 700. Đã thử trên Samsung Galaxy Z Flip 5, dùng màn hình ngoài (cover).</p>
+<p>App Android không chính thức để điều khiển dongle Sennheiser BTD 700. Đã thử trên Samsung Galaxy Z Flip 5 (màn hình ngoài). Giao diện tự co giãn theo màn hình, đã xem trên cả Pixel 9 Pro.</p>
 <h2>1. Cần có</h2>
-<ul><li>Điện thoại Android 8.0 trở lên, hỗ trợ USB OTG (mới thử trên Z Flip 5)</li><li>Dongle Sennheiser BTD 700</li><li>Loa hoặc tai nghe Bluetooth đã ghép đôi với dongle</li></ul>
+<ul><li>Điện thoại Android 8.0 trở lên, hỗ trợ USB OTG (điều khiển dongle mới thử trên Z Flip 5)</li><li>Dongle Sennheiser BTD 700</li><li>Loa hoặc tai nghe Bluetooth đã ghép đôi với dongle</li></ul>
 <h2>2. Cài đặt</h2>
 <p><a class="dl" href="BTD700.apk" download>Tải BTD700.apk</a></p>
 <ul><li><strong>Cài trên điện thoại:</strong> chép file vào máy, mở file và cho phép "Cài ứng dụng không rõ nguồn gốc".</li><li><strong>Cài từ máy tính</strong> (đã bật wireless debugging): <code>adb install -r BTD700.apk</code></li></ul>
 <h2>3. Cấp quyền USB</h2>
 <p>Cắm dongle, mở app <strong>BTD700</strong>. Nếu hiện "USB permission needed", bấm <strong>Allow USB</strong>, rồi bấm <strong>OK</strong> trên popup.</p>
-<p><img src="images/xin-quyen-usb.png" alt="Màn hình xin quyền USB"></p>
 <p>Popup sẽ nói dongle có thể thu âm qua USB. App không xin quyền ghi âm và không thu âm.</p>
 <p><strong>Lưu ý với Flip 5:</strong> popup mở ở <strong>màn trong</strong>, không hiện ở màn ngoài. Nếu màn trong hỏng, cần bấm OK hộ từ máy tính qua adb. Rút dongle ra cắm lại có thể bị hỏi lại.</p>
 <h2>4. Sử dụng</h2>
-<p>Khi dòng đầu hiện <strong>BTD 700 ready</strong> là dùng được. Ô nền tím đặc là lựa chọn đang dùng.</p>
+<p>Khi dòng đầu hiện <strong>BTD 700 ready</strong> là dùng được. Ô màu xanh là lựa chọn đang dùng.</p>
 <p><img src="images/man-hinh-chinh.png" alt="Màn hình chính"></p>
-<table><tr><th>Nút</th><th>Tác dụng</th></tr><tr><td><strong>HQ</strong></td><td>Ưu tiên chất lượng âm thanh</td></tr><tr><td><strong>Gaming</strong></td><td>Ưu tiên độ trễ thấp</td></tr><tr><td><strong>Broadcast</strong></td><td>Phát LE Audio broadcast, thiết bị nghe phải hỗ trợ</td></tr><tr><td><strong>aptX / Adaptive / Lossless / LC3</strong></td><td>Chọn codec (xem mục 5)</td></tr><tr><td><strong>Connect / Disconnect</strong></td><td>Kết nối hoặc ngắt thiết bị Bluetooth</td></tr></table>
+<table><tr><th>Nút</th><th>Tác dụng</th></tr><tr><td><strong>HQ</strong></td><td>Ưu tiên chất lượng âm thanh</td></tr><tr><td><strong>Gaming</strong></td><td>Ưu tiên độ trễ thấp</td></tr><tr><td><strong>Broadcast</strong></td><td>Phát LE Audio broadcast, thiết bị nghe phải hỗ trợ</td></tr><tr><td><strong>aptX / Adaptive / Lossless / LC3</strong></td><td>Chọn codec (xem mục 5)</td></tr><tr><td><strong>Connect / Disconnect</strong></td><td>Một nút, đổi chữ theo trạng thái: kết nối hoặc ngắt loa</td></tr></table>
 <p>App tự cập nhật trạng thái mỗi 3 giây khi đang mở. Dòng <strong>Bluetooth</strong> cho biết trạng thái, ví dụ <em>Connected</em> hoặc <em>Streaming audio</em>. Đổi chế độ có thể làm tiếng ngắt một chút.</p>
 <h3>Connect, Disconnect</h3>
 <ul><li><strong>Connect:</strong> bảo dongle kết nối lại với loa/tai nghe đã ghép đôi. Dùng khi loa đã bật mà dòng Bluetooth vẫn là <em>Disconnected</em>.</li><li><strong>Disconnect:</strong> ngắt kết nối Bluetooth giữa dongle và loa, ví dụ khi muốn nhường loa cho thiết bị khác. Dongle vẫn cắm trong điện thoại, không cần rút.</li></ul>

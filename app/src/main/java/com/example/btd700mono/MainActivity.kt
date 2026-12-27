@@ -9,12 +9,19 @@ import android.hardware.usb.UsbManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.*
@@ -33,6 +40,20 @@ private const val TRANSPORT_CLASSIC = 1
 private val MODES = listOf("HQ" to 0, "Gaming" to 1, "Broadcast" to 2)
 private val CODECS = listOf("aptX" to 1, "Adaptive" to 2, "Lossless" to 3, "LC3" to 5)
 private val STATES = listOf("None", "Disconnected", "Connected", "Streaming audio", "Streaming voice")
+
+// Black, graphite cards and a blue accent.
+private val APP_COLORS = darkColorScheme(
+    primary = Color(0xFF4DB8F0),
+    onPrimary = Color.Black,
+    background = Color.Black,
+    surface = Color.Black,
+    surfaceContainerHigh = Color(0xFF1E1E1E),
+    onSurface = Color.White,
+    onBackground = Color.White,
+    outline = Color(0xFF3A3A3A),
+)
+private val OFFLINE_STATES = listOf("None", "Disconnected")
+private const val READY_MESSAGE = "BTD 700 ready"
 
 private data class UiState(
     val message: String = "Plug in the BTD 700",
@@ -81,7 +102,7 @@ class MainActivity : ComponentActivity() {
         ContextCompat.registerReceiver(this, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
 
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme()) {
+            MaterialTheme(colorScheme = APP_COLORS) {
                 Surface(Modifier.fillMaxSize()) { Screen() }
             }
         }
@@ -141,7 +162,7 @@ class MainActivity : ComponentActivity() {
             val codec = client.command(GET_CODEC_IN_USE)
             audio?.getOrNull(1)?.toInt()?.takeIf { it != 0 }?.let { transport = it }
             UiState(
-                message = if (state == null) "Dongle not responding" else "BTD 700 ready",
+                message = if (state == null) "Dongle not responding" else READY_MESSAGE,
                 ready = state != null,
                 state = state?.let { STATES.getOrNull(it) } ?: "--",
                 mode = audio?.getOrNull(0)?.toInt(),
@@ -164,55 +185,92 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun selectedColors() = FilterChipDefaults.filterChipColors(
-        selectedContainerColor = MaterialTheme.colorScheme.primary,
-        selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-    )
-
-    @OptIn(ExperimentalLayoutApi::class)
-    @Composable
     private fun Screen() {
-        Column(
-            modifier = Modifier.safeDrawingPadding().verticalScroll(rememberScrollState())
-                .padding(horizontal = 12.dp, vertical = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+        // Tiles share the full height. Very short windows scroll.
+        BoxWithConstraints(
+            modifier = Modifier.fillMaxSize().safeDrawingPadding(),
+            contentAlignment = Alignment.Center,
         ) {
-            Text(ui.message, style = MaterialTheme.typography.titleMedium)
-            Text("Bluetooth: ${ui.state}")
-
-            if (ui.needsPermission) {
-                Button(onClick = { connect(askPermission = true) }) { Text("Allow USB") }
-            }
-
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MODES.forEach { (label, value) ->
-                    FilterChip(
-                        selected = ui.mode == value,
-                        enabled = ui.ready,
-                        onClick = { send(SET_AUDIO_MODE, value, transport) },
-                        label = { Text(label) },
-                        colors = selectedColors(),
-                    )
+            Column(
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .widthIn(max = 600.dp)
+                    .fillMaxWidth()
+                    .height(maxHeight.coerceAtLeast(300.dp))
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Header()
+                TileRow(Modifier.weight(1f)) {
+                    MODES.forEach { (label, value) ->
+                        Tile(label, selected = ui.mode == value) { send(SET_AUDIO_MODE, value, transport) }
+                    }
                 }
-            }
-
-            HorizontalDivider()
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                CODECS.forEach { (label, bit) ->
-                    FilterChip(
-                        selected = ui.codecMask and (1 shl bit) != 0,
-                        enabled = ui.ready,
-                        onClick = { send(SET_CODEC, 1 shl bit) },
-                        label = { Text(label) },
-                        colors = selectedColors(),
-                    )
+                CODECS.chunked(2).forEach { pair ->
+                    TileRow(Modifier.weight(1f)) {
+                        pair.forEach { (label, bit) ->
+                            Tile(label, selected = ui.codecMask and (1 shl bit) != 0) { send(SET_CODEC, 1 shl bit) }
+                        }
+                    }
                 }
+                BottomButton()
             }
+        }
+    }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(enabled = ui.ready, onClick = { send(SET_BT_CONNECT, 1) }) { Text("Connect") }
-                OutlinedButton(enabled = ui.ready, onClick = { send(SET_BT_CONNECT, 0) }) { Text("Disconnect") }
+    @Composable
+    private fun Header() {
+        val dot = if (ui.ready && ui.state !in OFFLINE_STATES) MaterialTheme.colorScheme.primary else Color.Gray
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Box(Modifier.size(9.dp).background(dot, CircleShape))
+            // Show the message instead of the Bluetooth state whenever something needs attention.
+            val normal = ui.message == READY_MESSAGE
+            Text(if (normal) ui.state else ui.message, modifier = Modifier.weight(1f))
+            Text("BTD 700", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+        }
+    }
+
+    @Composable
+    private fun TileRow(modifier: Modifier, content: @Composable RowScope.() -> Unit) {
+        Row(modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), content = content)
+    }
+
+    @Composable
+    private fun RowScope.Tile(label: String, selected: Boolean, onClick: () -> Unit) {
+        val colors = MaterialTheme.colorScheme
+        Surface(
+            selected = selected,
+            onClick = onClick,
+            enabled = ui.ready,
+            shape = RoundedCornerShape(16.dp),
+            color = if (selected) colors.primary else colors.surfaceContainerHigh,
+            contentColor = if (selected) colors.onPrimary else colors.onSurface,
+            modifier = Modifier.weight(1f).fillMaxHeight().alpha(if (ui.ready) 1f else 0.5f),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Text(label, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, maxLines = 1)
             }
+        }
+    }
+
+    @Composable
+    private fun BottomButton() {
+        val modifier = Modifier.fillMaxWidth().height(48.dp)
+        val offline = ui.state in OFFLINE_STATES
+        when {
+            ui.needsPermission -> Button(onClick = { connect(askPermission = true) }, modifier = modifier) {
+                Text("Allow USB")
+            }
+            else -> OutlinedButton(
+                enabled = ui.ready,
+                onClick = { send(SET_BT_CONNECT, if (offline) 1 else 0) },
+                shape = RoundedCornerShape(16.dp),
+                modifier = modifier,
+            ) { Text(if (offline) "Connect" else "Disconnect") }
         }
     }
 }

@@ -1,10 +1,10 @@
 # BTD700: hướng dẫn sử dụng
 
-App Android không chính thức để điều khiển dongle Sennheiser BTD 700. Đã thử trên Samsung Galaxy Z Flip 5, dùng màn hình ngoài (cover).
+App Android không chính thức để điều khiển dongle Sennheiser BTD 700. Đã thử trên Samsung Galaxy Z Flip 5 (màn hình ngoài). Giao diện tự co giãn theo màn hình, đã xem trên cả Pixel 9 Pro.
 
 ## 1. Cần có
 
-- Điện thoại Android 8.0 trở lên, hỗ trợ USB OTG (mới thử trên Z Flip 5)
+- Điện thoại Android 8.0 trở lên, hỗ trợ USB OTG (điều khiển dongle mới thử trên Z Flip 5)
 - Dongle Sennheiser BTD 700
 - Loa hoặc tai nghe Bluetooth đã ghép đôi với dongle
 
@@ -19,15 +19,13 @@ File cài: [BTD700.apk](BTD700.apk)
 
 Cắm dongle, mở app **BTD700**. Nếu hiện "USB permission needed", bấm **Allow USB**, rồi bấm **OK** trên popup.
 
-![Màn hình xin quyền USB](images/xin-quyen-usb.png)
-
 Popup sẽ nói dongle có thể thu âm qua USB. App không xin quyền ghi âm và không thu âm.
 
 **Lưu ý với Flip 5:** popup mở ở **màn trong**, không hiện ở màn ngoài. Nếu màn trong hỏng, cần bấm OK hộ từ máy tính qua adb. Rút dongle ra cắm lại có thể bị hỏi lại.
 
 ## 4. Sử dụng
 
-Khi dòng đầu hiện **BTD 700 ready** là dùng được. Ô nền tím đặc là lựa chọn đang dùng.
+Khi dòng đầu hiện **BTD 700 ready** là dùng được. Ô màu xanh là lựa chọn đang dùng.
 
 ![Màn hình chính](images/man-hinh-chinh.png)
 
@@ -37,7 +35,7 @@ Khi dòng đầu hiện **BTD 700 ready** là dùng được. Ô nền tím đ�
 | **Gaming** | Ưu tiên độ trễ thấp |
 | **Broadcast** | Phát LE Audio broadcast, thiết bị nghe phải hỗ trợ |
 | **aptX / Adaptive / Lossless / LC3** | Chọn codec (xem mục 5) |
-| **Connect / Disconnect** | Kết nối hoặc ngắt thiết bị Bluetooth |
+| **Connect / Disconnect** | Một nút, đổi chữ theo trạng thái: kết nối hoặc ngắt loa |
 
 App tự cập nhật trạng thái mỗi 3 giây khi đang mở. Dòng **Bluetooth** cho biết trạng thái, ví dụ *Connected* hoặc *Streaming audio*. Đổi chế độ có thể làm tiếng ngắt một chút.
 

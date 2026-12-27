@@ -2,6 +2,7 @@
     <uses-feature android:name="android.hardware.usb.host" android:required="true" />
 
     <application
+        android:icon="@mipmap/ic_launcher"
         android:label="BTD700"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
         <activity
