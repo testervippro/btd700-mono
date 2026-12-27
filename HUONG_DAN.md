@@ -25,7 +25,7 @@ Popup sẽ nói dongle có thể thu âm qua USB. App không xin quyền ghi âm
 
 ## 4. Sử dụng
 
-Khi dòng đầu hiện **BTD 700 ready** là dùng được. Ô màu xanh là lựa chọn đang dùng.
+Khi chấm đầu màn hình chuyển xanh và các ô sáng lên là dùng được. Ô màu xanh là lựa chọn đang dùng.
 
 ![Màn hình chính](images/man-hinh-chinh.png)
 
@@ -37,11 +37,11 @@ Khi dòng đầu hiện **BTD 700 ready** là dùng được. Ô màu xanh là l
 | **aptX / Adaptive / Lossless / LC3** | Chọn codec (xem mục 5) |
 | **Connect / Disconnect** | Một nút, đổi chữ theo trạng thái: kết nối hoặc ngắt loa |
 
-App tự cập nhật trạng thái mỗi 3 giây khi đang mở. Dòng **Bluetooth** cho biết trạng thái, ví dụ *Connected* hoặc *Streaming audio*. Đổi chế độ có thể làm tiếng ngắt một chút.
+App tự cập nhật trạng thái mỗi 3 giây khi đang mở. Dòng đầu màn hình cho biết trạng thái, ví dụ *Connected* hoặc *Streaming audio*. Đổi chế độ có thể làm tiếng ngắt một chút.
 
 ### Connect, Disconnect
 
-- **Connect:** bảo dongle kết nối lại với loa/tai nghe đã ghép đôi. Dùng khi loa đã bật mà dòng Bluetooth vẫn là *Disconnected*.
+- **Connect:** bảo dongle kết nối lại với loa/tai nghe đã ghép đôi. Dùng khi loa đã bật mà dòng đầu vẫn là *Disconnected*.
 - **Disconnect:** ngắt kết nối Bluetooth giữa dongle và loa, ví dụ khi muốn nhường loa cho thiết bị khác. Dongle vẫn cắm trong điện thoại, không cần rút.
 
 Đã thử với Bose SoundLink Max: **Disconnect** ngắt loa và giữ nguyên trạng thái ngắt; **Connect** nối lại và phát nhạc tiếp sau vài giây.
