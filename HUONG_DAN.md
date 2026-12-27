@@ -46,7 +46,7 @@ App tự cập nhật trạng thái mỗi 3 giây khi đang mở. Dòng **Blueto
 - **Connect:** bảo dongle kết nối lại với loa/tai nghe đã ghép đôi. Dùng khi loa đã bật mà dòng Bluetooth vẫn là *Disconnected*.
 - **Disconnect:** ngắt kết nối Bluetooth giữa dongle và loa, ví dụ khi muốn nhường loa cho thiết bị khác. Dongle vẫn cắm trong điện thoại, không cần rút.
 
-Connect và Disconnect chưa được thử trên máy thật; mô tả trên dựa theo tài liệu giao thức của cộng đồng. Một số tài liệu ghi Connect còn có thể đưa dongle vào chế độ ghép đôi.
+Đã thử với Bose SoundLink Max: **Disconnect** ngắt loa và giữ nguyên trạng thái ngắt; **Connect** nối lại và phát nhạc tiếp sau vài giây.
 
 ## 5. Codec và hạn chế
 
@@ -60,7 +60,7 @@ Connect và Disconnect chưa được thử trên máy thật; mô tả trên d�
 | **LC3** | Loa không hỗ trợ, app tự quay về codec đang dùng |
 
 - Tên codec do dongle tự báo. Chưa đo được tiếng phát ra có thật sự lossless hay không; sóng yếu thì bitrate tự giảm.
-- **Chưa thử:** Broadcast, Connect, Disconnect.
+- **Chưa thử:** Broadcast.
 
 ## 6. Gặp lỗi
 
