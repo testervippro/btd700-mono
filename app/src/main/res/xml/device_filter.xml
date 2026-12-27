@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sennheiser BTD 700: 0x3542:0x3001 (decimal) -->
+    <usb-device vendor-id="13634" product-id="12289" />
+</resources>

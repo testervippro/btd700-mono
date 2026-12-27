@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTD700: hướng dẫn sử dụng</title>
+<style>
+:root{color-scheme:light dark;--line:#8884;--accent:#6750a4}
+body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px 16px}
+h2{margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:4px}
+img{max-width:min(100%,374px);border-radius:16px;display:block}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+a.dl{display:inline-block;background:var(--accent);color:#fff;padding:10px 20px;border-radius:24px;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>BTD700: hướng dẫn sử dụng</h1>
+<p>App Android không chính thức để điều khiển dongle Sennheiser BTD 700. Đã thử trên Samsung Galaxy Z Flip 5, dùng màn hình ngoài (cover).</p>
+<h2>1. Cần có</h2>
+<ul><li>Điện thoại Android 8.0 trở lên, hỗ trợ USB OTG (mới thử trên Z Flip 5)</li><li>Dongle Sennheiser BTD 700</li><li>Loa hoặc tai nghe Bluetooth đã ghép đôi với dongle</li></ul>
+<h2>2. Cài đặt</h2>
+<p><a class="dl" href="BTD700.apk" download>Tải BTD700.apk</a></p>
+<ul><li><strong>Cài trên điện thoại:</strong> chép file vào máy, mở file và cho phép "Cài ứng dụng không rõ nguồn gốc".</li><li><strong>Cài từ máy tính</strong> (đã bật wireless debugging): <code>adb install -r BTD700.apk</code></li></ul>
+<h2>3. Cấp quyền USB</h2>
+<p>Cắm dongle, mở app <strong>BTD700</strong>. Nếu hiện "USB permission needed", bấm <strong>Allow USB</strong>, rồi bấm <strong>OK</strong> trên popup.</p>
+<p><img src="images/xin-quyen-usb.png" alt="Màn hình xin quyền USB"></p>
+<p>Popup sẽ nói dongle có thể thu âm qua USB. App không xin quyền ghi âm và không thu âm.</p>
+<p><strong>Lưu ý với Flip 5:</strong> popup mở ở <strong>màn trong</strong>, không hiện ở màn ngoài. Nếu màn trong hỏng, cần bấm OK hộ từ máy tính qua adb. Rút dongle ra cắm lại có thể bị hỏi lại.</p>
+<h2>4. Sử dụng</h2>
+<p>Khi dòng đầu hiện <strong>BTD 700 ready</strong> là dùng được. Ô nền tím đặc là lựa chọn đang dùng.</p>
+<p><img src="images/man-hinh-chinh.png" alt="Màn hình chính"></p>
+<table><tr><th>Nút</th><th>Tác dụng</th></tr><tr><td><strong>HQ</strong></td><td>Ưu tiên chất lượng âm thanh</td></tr><tr><td><strong>Gaming</strong></td><td>Ưu tiên độ trễ thấp</td></tr><tr><td><strong>Broadcast</strong></td><td>Phát LE Audio broadcast, thiết bị nghe phải hỗ trợ</td></tr><tr><td><strong>aptX / Adaptive / Lossless / LC3</strong></td><td>Chọn codec (xem mục 5)</td></tr><tr><td><strong>Connect / Disconnect</strong></td><td>Kết nối hoặc ngắt thiết bị Bluetooth</td></tr><tr><td><strong>Refresh</strong></td><td>Đọc lại trạng thái từ dongle</td></tr></table>
+<p>Dòng <strong>Bluetooth</strong> cho biết trạng thái, ví dụ <em>Connected</em> hoặc <em>Streaming audio</em>. Đổi chế độ có thể làm tiếng ngắt một chút.</p>
+<h2>5. Codec và hạn chế</h2>
+<p>Đã thử với dongle BTD 700 và loa Bose SoundLink Max:</p>
+<table><tr><th>Codec</th><th>Kết quả</th></tr><tr><td><strong>Adaptive</strong></td><td>Chọn được</td></tr><tr><td><strong>Lossless</strong></td><td>Chọn được (là chế độ của aptX Adaptive)</td></tr><tr><td><strong>aptX</strong></td><td>Chưa chọn được, dongle giữ codec cũ</td></tr><tr><td><strong>LC3</strong></td><td>Loa không hỗ trợ, app tự quay về codec đang dùng</td></tr></table>
+<ul><li>Tên codec do dongle tự báo. Chưa đo được tiếng phát ra có thật sự lossless hay không; sóng yếu thì bitrate tự giảm.</li><li><strong>Chưa thử:</strong> Broadcast, Connect, Disconnect.</li></ul>
+<h2>6. Gặp lỗi</h2>
+<table><tr><th>Thông báo</th><th>Cách xử lý</th></tr><tr><td>Plug in the BTD 700</td><td>Cắm lại dongle</td></tr><tr><td>USB permission needed</td><td>Bấm <strong>Allow USB</strong> (mục 3)</td></tr><tr><td>Could not open the dongle / Dongle not responding</td><td>Rút dongle, cắm lại, bấm <strong>Refresh</strong></td></tr><tr><td>Command failed</td><td>Bấm <strong>Refresh</strong> rồi thử lại</td></tr></table>
+<h2>Ghi chú</h2>
+<ul><li>Đây là bản <strong>debug</strong>, dùng cho cá nhân, chưa phải bản phát hành.</li><li>Giao thức điều khiển được tham khảo từ dự án cộng đồng <a href="https://github.com/sobalap/btd700ctl">btd700ctl</a> (LGPL-2.1). Code Kotlin được viết mới. App không liên quan đến Sennheiser.</li></ul>
+</body>
+</html>
